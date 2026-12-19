@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя, Алина ❤️</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at top, #231129 0%, #0d0712 100%);
+            color: #fff;
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #2d1436 0%, #09040d 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: opacity 1s ease;
+            text-align: center;
+            padding: 20px;
+        }
+        #start-btn {
+            background: linear-gradient(135deg, #ff4d79, #ff85a2);
+            border: none;
+            color: white;
+            padding: 18px 38px;
+            font-size: 20px;
+            font-family: 'Georgia', serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 77, 121, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        #start-btn:hover { transform: scale(1.06); }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px rgba(255, 77, 121, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 77, 121, 0.9); }
+            100% { box-shadow: 0 0 20px rgba(255, 77, 121, 0.5); }
+        }
+        .card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            border-radius: 24px;
+            padding: 30px 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        .card.visible { opacity: 1; transform: translateY(0); }
+        h1 {
+            font-size: 28px;
+            color: #ffb3c6;
+            margin-bottom: 22px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+        .slideshow {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 3 / 4;
+            margin: 0 auto 28px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 179, 198, 0.3);
+            background: #140a1a;
+        }
+        .slideshow img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out, transform 6s ease;
+            transform: scale(1.04);
+        }
+        .slideshow img.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .poem {
+            font-size: 17.5px;
+            line-height: 1.75;
+            color: #f8e8ee;
+            white-space: pre-line;
+            margin-bottom: 24px;
+        }
+        .stanza { margin-bottom: 18px; }
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        #music-btn {
+            background: rgba(255, 179, 198, 0.15);
+            border: 1px solid rgba(255, 179, 198, 0.4);
+            color: #ffb3c6;
+            padding: 10px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+        #music-btn:hover { background: rgba(255, 179, 198, 0.3); }
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: #ff4d79;
+            font-size: 18px;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            opacity: 0.7;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            to { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="start-screen">
+    <p style="color: #ffb3c6; font-size: 19px; margin-bottom: 24px;">У меня для тебя кое-что особенное...</p>
+    <button id="start-btn">Открыть открытку ❤️</button>
+</div>
+
+<div class="card" id="main-card">
+    <h1>Для тебя, Алина ✨</h1>
+    
+    <div class="slideshow" id="slideshow"></div>
+
+    <div class="poem">
+        <div class="stanza">Когда вокруг стихает суета,
+И остаёшься наедине с собой,
+Я понимаю — ты моя мечта,
+Мой самый тёплый берег и покой.</div>
+
+        <div class="stanza">Ты для меня, Алина, больше жизни —
+Мой дом, мой воздух, самый главный свет.
+В любой разлуке, в самой тихой мысли
+Дороже глаз твоих на свете нет.</div>
+
+        <div class="stanza">Пусть каждый день тебе приносит силы,
+Хранит от лишних мыслей и тревог.
+Ты для меня — одна неповторимая
+На перекрёстках всех земных дорог.</div>
+
+        <div class="stanza">Пусть возвратятся лёгкость, смех и нежность,
+Уйдёт усталость, спешка, суета.
+Я так люблю тебя душой и сердцем —
+Мой самый близкий человек, моя мечта.</div>
+    </div>
+
+    <div class="controls">
+        <button id="music-btn">⏸ Пауза</button>
+    </div>
+</div>
+
+<audio id="bg-music" src="song.mp3" loop></audio>
+
+<script>
+    const totalPhotos = 15;
+    const slideshow = document.getElementById('slideshow');
+    for (let i = 1; i <= totalPhotos; i++) {
+        const img = document.createElement('img');
+        img.src = i + '.jpg';
+        if (i === 1) img.classList.add('active');
+        slideshow.appendChild(img);
+    }
+
+    let current = 0;
+    const slides = slideshow.querySelectorAll('img');
+    setInterval(() => {
+        slides[current].classList.remove('active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('active');
+    }, 4500);
+
+    const startScreen = document.getElementById('start-screen');
+    const startBtn = document.getElementById('start-btn');
+    const mainCard = document.getElementById('main-card');
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+
+    startBtn.addEventListener('click', () => {
+        startScreen.style.opacity = '0';
+        setTimeout(() => startScreen.style.display = 'none', 1000);
+        mainCard.classList.add('visible');
+        audio.play().catch(() => {});
+        setInterval(createHeart, 600);
+    });
+
+    musicBtn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            musicBtn.textContent = '⏸ Пауза';
+        } else {
+            audio.pause();
+            musicBtn.textContent = '▶️ Включить песню';
+        }
+    });
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }
+</script>
+</body>
+</html>
